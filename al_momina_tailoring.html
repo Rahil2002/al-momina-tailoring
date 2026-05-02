@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Momina Tailoring Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --rose:#D4537E;--rose-light:#FBEAF0;--rose-mid:#ED93B1;--rose-dark:#72243E;
+    --gold:#BA7517;--gold-light:#FAEEDA;--teal:#1D9E75;--teal-light:#E1F5EE;
+    --text:#2C2C2A;--text-muted:#5F5E5A;--white:#fff;--bg:#FDFAF8;
+  }
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);}
+  nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid #F0EAE5;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--rose-dark);letter-spacing:.01em;}
+  .nav-logo span{color:var(--gold);font-style:italic;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{text-decoration:none;font-size:.875rem;font-weight:500;color:var(--text-muted);transition:color .2s;}
+  .nav-links a:hover{color:var(--rose);}
+  .hero{background:linear-gradient(135deg,#FFF6F9 0%,#FDF8F0 50%,#F0FAFA 100%);padding:5rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1100px;margin:0 auto;}
+  .hero-tag{display:inline-block;background:var(--rose-light);color:var(--rose-dark);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .9rem;border-radius:2rem;margin-bottom:1.25rem;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:3rem;line-height:1.2;color:var(--rose-dark);margin-bottom:1.25rem;}
+  .hero h1 em{color:var(--gold);font-style:italic;}
+  .hero p{font-size:1.0625rem;color:var(--text-muted);line-height:1.7;margin-bottom:2rem;}
+  .btn-primary{display:inline-block;background:var(--rose);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9375rem;font-weight:500;padding:.85rem 2rem;border-radius:3rem;text-decoration:none;transition:background .2s,transform .15s;}
+  .btn-primary:hover{background:var(--rose-dark);transform:translateY(-1px);}
+  .btn-secondary{display:inline-block;background:transparent;color:var(--rose);font-family:'DM Sans',sans-serif;font-size:.9375rem;font-weight:500;padding:.85rem 2rem;border-radius:3rem;border:1.5px solid var(--rose-mid);text-decoration:none;margin-left:1rem;transition:background .2s;}
+  .btn-secondary:hover{background:var(--rose-light);}
+  .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+  .hero-card{background:var(--white);border-radius:1rem;padding:1.5rem 1.25rem;border:1px solid #F0EAE5;text-align:center;}
+  .hero-card:first-child{grid-column:span 2;background:var(--rose-light);}
+  .hero-card .big-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--rose);font-weight:600;}
+  .hero-card .label{font-size:.8125rem;color:var(--text-muted);margin-top:.25rem;}
+  .hero-card .icon{font-size:2rem;margin-bottom:.5rem;}
+  .section{padding:4rem 2rem;max-width:1100px;margin:0 auto;}
+  .section-tag{font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:.5rem;}
+  .section-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--text);margin-bottom:1rem;}
+  .section-subtitle{font-size:1rem;color:var(--text-muted);line-height:1.7;max-width:560px;}
+  .divider{height:1px;background:linear-gradient(to right,transparent,#F0C8D8,transparent);margin:0 2rem;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2.5rem;}
+  .about-points{display:flex;flex-direction:column;gap:1.25rem;margin-top:1.5rem;}
+  .about-point{display:flex;align-items:flex-start;gap:1rem;}
+  .about-point .dot{width:10px;height:10px;border-radius:50%;background:var(--rose);flex-shrink:0;margin-top:6px;}
+  .about-point p{font-size:.9375rem;color:var(--text-muted);line-height:1.6;}
+  .courses-bg{background:#FFF6F9;padding:4rem 0;}
+  .courses-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
+  .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;}
+  .course-card{background:var(--white);border-radius:1.25rem;padding:1.75rem 1.5rem;border:1px solid #F0EAE5;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;}
+  .course-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--rose);}
+  .course-card:nth-child(2)::before{background:var(--gold);}
+  .course-card:nth-child(3)::before{background:var(--teal);}
+  .course-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(212,83,126,.12);}
+  .course-badge{display:inline-block;padding:.3rem .75rem;border-radius:2rem;font-size:.75rem;font-weight:500;background:var(--rose-light);color:var(--rose-dark);margin-bottom:1rem;}
+  .course-card:nth-child(2) .course-badge{background:var(--gold-light);color:#4A2E08;}
+  .course-card:nth-child(3) .course-badge{background:var(--teal-light);color:#085041;}
+  .course-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--text);margin-bottom:.75rem;}
+  .course-card p{font-size:.875rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem;}
+  .course-meta{display:flex;gap:1rem;font-size:.8125rem;color:var(--text-muted);}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;}
+  .gallery-item{border-radius:1rem;overflow:hidden;aspect-ratio:1;background:linear-gradient(135deg,var(--rose-light),var(--gold-light));display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #F0EAE5;cursor:pointer;transition:transform .2s;}
+  .gallery-item:hover{transform:scale(1.02);}
+  .gallery-item:nth-child(2){background:linear-gradient(135deg,var(--gold-light),var(--teal-light));}
+  .gallery-item:nth-child(3){background:linear-gradient(135deg,var(--teal-light),var(--rose-light));}
+  .gallery-item:nth-child(4){background:linear-gradient(135deg,#F0FAFA,var(--gold-light));}
+  .gallery-item .icon{font-size:2.5rem;margin-bottom:.5rem;}
+  .gallery-item p{font-size:.8125rem;color:var(--text-muted);font-weight:500;text-align:center;padding:0 1rem;}
+  .contact-bg{background:linear-gradient(135deg,#FFF0F5 0%,#FDF8F0 100%);padding:4rem 0;}
+  .contact-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start;}
+  .contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+  .contact-item{display:flex;align-items:flex-start;gap:1rem;background:var(--white);padding:1.25rem;border-radius:1rem;border:1px solid #F0EAE5;}
+  .contact-icon{width:40px;height:40px;background:var(--rose-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+  .contact-item h4{font-size:.875rem;font-weight:500;color:var(--text);margin-bottom:.25rem;}
+  .contact-item p{font-size:.875rem;color:var(--text-muted);line-height:1.5;}
+  .contact-form{background:var(--white);border-radius:1.25rem;padding:2rem;border:1px solid #F0EAE5;}
+  .contact-form h3{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:1.5rem;color:var(--text);}
+  .form-group{margin-bottom:1.25rem;}
+  .form-group label{display:block;font-size:.8125rem;font-weight:500;color:var(--text-muted);margin-bottom:.5rem;}
+  .form-group input,.form-group textarea,.form-group select{width:100%;padding:.75rem 1rem;border:1.5px solid #F0EAE5;border-radius:.75rem;font-family:'DM Sans',sans-serif;font-size:.9375rem;color:var(--text);background:var(--bg);outline:none;transition:border-color .2s;}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--rose-mid);}
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .form-submit{width:100%;background:var(--rose);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9375rem;font-weight:500;padding:.9rem;border-radius:3rem;border:none;cursor:pointer;transition:background .2s;}
+  .form-submit:hover{background:var(--rose-dark);}
+  footer{background:var(--rose-dark);color:rgba(255,255,255,.85);padding:2.5rem 2rem;text-align:center;}
+  footer .logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);margin-bottom:.5rem;}
+  footer p{font-size:.875rem;opacity:.7;margin-top:.5rem;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Al-Momina <span>Tailoring</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1100px;margin:0 auto;padding:0 2rem;">
+  <div class="hero" style="padding:5rem 0 4rem;max-width:none;">
+    <div>
+      <div class="hero-tag">✦ Tailoring Classes for Ladies</div>
+      <h1>Learn the Art of<br><em>Stitching</em> &amp; Style</h1>
+      <p>Professional tailoring classes designed for women — from beginners to advanced learners. Stitch your dreams into reality with expert guidance.</p>
+      <a href="#contact" class="btn-primary">Enroll Now</a>
+      <a href="#courses" class="btn-secondary">View Courses</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="big-num">500+</div>
+        <div class="label">Women Trained Successfully</div>
+      </div>
+      <div class="hero-card">
+        <div class="icon">🧵</div>
+        <div class="big-num" style="font-size:1.75rem;">10+</div>
+        <div class="label">Course Types</div>
+      </div>
+      <div class="hero-card">
+        <div class="icon">🏅</div>
+        <div class="big-num" style="font-size:1.75rem;">5★</div>
+        <div class="label">Student Reviews</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+  <div class="section-tag">Our Story</div>
+  <div class="section-title">Empowering Women Through Craft</div>
+  <div class="about-grid">
+
+    <!-- ILLUSTRATED WOMAN STITCHING -->
+    <div style="border-radius:1.5rem;overflow:hidden;border:1.5px solid #F0C8D8;background:linear-gradient(160deg,#FFF0F5 0%,#FDF8F0 100%);display:flex;align-items:center;justify-content:center;min-height:340px;">
+      <img src="ChatGPT Image May 2, 2026, 08_21_31 PM.png" alt="Woman Stitching" style="width:100%;height:100%;object-fit:cover;border-radius:1.5rem;">
+    </div>
+
+    <div>
+      <p class="section-subtitle">Al-Momina Tailoring Classes is dedicated to teaching women the timeless art of tailoring — from basic stitching to advanced garment making. We believe every woman deserves the skill to create, express, and be independent.</p>
+      <div class="about-points">
+        <div class="about-point"><div class="dot"></div><p>Classes available for complete beginners — no prior experience needed.</p></div>
+        <div class="about-point"><div class="dot"></div><p>Small batch training to ensure personal attention for every student.</p></div>
+        <div class="about-point"><div class="dot"></div><p>Practical, hands-on curriculum covering salwar suits, blouses, frocks &amp; more.</p></div>
+        <div class="about-point"><div class="dot"></div><p>Certificate awarded on successful completion of each course.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COURSES -->
+<div id="courses" class="courses-bg">
+  <div class="courses-inner">
+    <div class="section-tag">What We Offer</div>
+    <div class="section-title">Our Tailoring Courses</div>
+    <p class="section-subtitle">Structured courses to take you from zero to confident tailor at your own pace.</p>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-badge">Beginner</div>
+        <h3>Basic Stitching</h3>
+        <p>Learn hand &amp; machine stitching, measurements, cutting fabric, and making simple garments like salwar suits and kurtis.</p>
+        <div class="course-meta"><span>📅 3 Months</span><span>👩 Batch Available</span></div>
+      </div>
+      <div class="course-card">
+        <div class="course-badge">Intermediate</div>
+        <h3>Designer Blouses &amp; Frocks</h3>
+        <p>Master blouse cuts, frock designs, zippers, embroidery finishing and stylish neckline patterns.</p>
+        <div class="course-meta"><span>📅 2 Months</span><span>👩 Batch Available</span></div>
+      </div>
+      <div class="course-card">
+        <div class="course-badge">Advanced</div>
+        <h3>Advanced Garment Making</h3>
+        <p>Full dress designing, pattern drafting, professional finishing techniques and tailoring for special occasions.</p>
+        <div class="course-meta"><span>📅 4 Months</span><span>👩 Batch Available</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="section">
+  <div class="section-tag">Student Work</div>
+  <div class="section-title">Gallery</div>
+  <p class="section-subtitle">A showcase of beautiful garments made by our students. Your work could be here too!</p>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="icon">👗</div><p>Student Kurti Design</p></div>
+    <div class="gallery-item"><div class="icon">🧶</div><p>Hand Embroidery Work</p></div>
+    <div class="gallery-item"><div class="icon">✂️</div><p>Pattern Drafting</p></div>
+    <div class="gallery-item"><div class="icon">🪡</div><p>Blouse Stitching</p></div>
+    <div class="gallery-item" style="grid-column:span 2;aspect-ratio:2/1;"><div class="icon">🏆</div><p>Batch Completion — Certificate Day Celebration</p></div>
+  </div>
+  <p style="margin-top:1.5rem;font-size:.875rem;color:var(--text-muted);text-align:center;">📸 Replace the placeholders above with real photos of your student work!</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-bg">
+  <div class="contact-inner">
+    <div class="section-tag">Get in Touch</div>
+    <div class="section-title">Enroll or Enquire</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p>104 8th cross madinanagar mangammanapalya<br>Bangalore 560068</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Phone / WhatsApp</h4><p>+91-8861856966</p></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Class Timings</h4><p>Morning: 9am – 1pm<br>Evening: 3pm – 6pm IST<br>Mon – Sat</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📧</div><div><h4>Email</h4><p>youremail@gmail.com</p></div></div>
+      </div>
+      <div class="contact-form">
+        <h3>Send an Enquiry</h3>
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="e.g. Fatima Shaikh"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="form-group">
+          <label>Course of Interest</label>
+          <select>
+            <option>Basic Stitching (Beginner)</option>
+            <option>Designer Blouses &amp; Frocks</option>
+            <option>Advanced Garment Making</option>
+            <option>Not sure — I want guidance</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message (Optional)</label><textarea placeholder="Any questions or preferred timing?"></textarea></div>
+        <button class="form-submit">Send Enquiry ✦</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Al-Momina Tailoring Classes</div>
+  <p>Empowering women through the art of tailoring.</p>
+  <p style="margin-top:1rem;">© 2026 Al-Momina Tailoring Classes. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
